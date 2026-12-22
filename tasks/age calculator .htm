@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+    
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            width: 100%;
+            max-width: 450px;
+            padding: 35px;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 22px;
+            text-align: center;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+        }
+        .icon {
+            font-size: 45px;
+            margin-bottom: 12px;
+        }
+        h1 {
+            color: #302b63;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+        .description {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+        label {
+            display: block;
+            text-align: left;
+            font-size: 14px;
+            font-weight: bold;
+            color: #302b63;
+            margin-bottom: 10px;
+        }
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0def5;
+            border-radius: 12px;
+            font-size: 15px;
+            margin-bottom: 20px;
+            outline: none;
+            transition: 0.3s;
+        }
+        input:focus {
+            border-color: #6c63ff;
+            box-shadow: 0 0 8px #6c63ff40;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #6c63ff, #4834d4);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px #4834d455;
+        }
+        #Show {
+            margin-top: 25px;
+            padding: 18px 10px;
+            background: #f4f2ff;
+            border: 1px solid #e4e0ff;
+            border-radius: 14px;
+            color: #302b63;
+            font-size: 15px;
+            font-weight: bold;
+            line-height: 2;
+            overflow-wrap: anywhere;
+        }
+        .result-boxes {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .box {
+            flex: 1;
+            padding: 16px 5px;
+            background: #f4f2ff;
+            border-radius: 12px;
+            border-bottom: 4px solid #6c63ff;
+        }
+        .number {
+            display: block;
+            font-size: 27px;
+            font-weight: bold;
+            color: #4834d4;
+        }
+
+        .unit {
+            font-size: 12px;
+            color: #777;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 400px) {
+            .container {
+                padding: 25px 18px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .number {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="icon">🎂</div>
+
+        <h1>Age Calculator</h1>
+
+        <p class="description">
+            Discover your exact age in years, months and days.
+        </p>
+
+        <label for="date">Enter Your Date of Birth</label>
+
+        <input type="date" id="date">
+
+        <button onclick="Calculate()">Calculate My Age</button>
+
+        <p id="Show">Your age will appear here</p>
+
+    </div>
+
+    <script>
+        function Calculate() {
+
+            let a = document.getElementById('date').value;
+            let result = document.getElementById('Show');
+
+            if (a === "") {
+                result.innerHTML = "Please select your date of birth.";
+                return;
+            }
+
+            let b = new Date(a);
+            let today = new Date();
+
+            if (b > today) {
+                result.innerHTML = "Please select a valid date.";
+                return;
+            }
+
+            let year = today.getFullYear() - b.getFullYear();
+            let month = today.getMonth() - b.getMonth();
+            let day = today.getDate() - b.getDate();
+
+            if (day < 0) {
+                month--;
+
+                let previousMonth = new Date(
+                    today.getFullYear(),
+                    today.getMonth(),
+                    0
+                );
+
+                day += previousMonth.getDate();
+            }
+
+            if (month < 0) {
+                year--;
+                month += 12;
+            }
+
+            result.innerHTML =
+                '<div class="result-boxes">' +
+                    '<div class="box">' +
+                        '<span class="number">' + year + '</span>' +
+                        '<div class="unit">Years</div>' +
+                    '</div>' +
+                    '<div class="box">' +
+                        '<span class="number">' + month + '</span>' +
+                        '<div class="unit">Months</div>' +
+                    '</div>' +
+                    '<div class="box">' +
+                        '<span class="number">' + day + '</span>' +
+                        '<div class="unit">Days</div>' +
+                    '</div>' +
+                '</div>';
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            padding: 20px;
+        }
+
+        .weather-box {
+            width: 100%;
+            max-width: 400px;
+            padding: 35px 25px;
+            text-align: center;
+            color: white;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(12px);
+        }
+
+        h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #d5e8ef;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            outline: none;
+            border-radius: 10px;
+            font-size: 16px;
+            margin-bottom: 15px;
+            background: #f5f9fc;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: #00c6ff;
+            color: #102a36;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #00e5ff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 198, 255, 0.3);
+        }
+
+        #city-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 28px;
+        }
+
+        #weather {
+            font-size: 48px;
+            font-weight: bold;
+            margin-top: 12px;
+            color: #8ceaff;
+        }
+
+        #description {
+            font-size: 17px;
+            margin-top: 8px;
+            text-transform: capitalize;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #ffe0a3;
+        }
+
+        @media (max-width: 480px) {
+            .weather-box {
+                padding: 28px 20px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="weather-box">
+        <h1>🌤 Weather App</h1>
+        <p class="subtitle">Check the weather of any city</p>
+
+        <input type="text" id="city" placeholder="Enter city name">
+
+        <button onclick="getWeather()">Get Weather</button>
+
+        <p id="city-name"></p>
+        <p id="weather"></p>
+        <p id="description"></p>
+        <p id="message"></p>
+    </div>
+
+    <script>
+        let api = 'e67cc16cab27f6b191348c13cab96895';
+
+        async function getWeather() {
+            let x = document.getElementById('city').value.trim();
+            let message = document.getElementById('message');
+
+            if (x === '') {
+                message.textContent = 'Please enter a city name!';
+                return;
+            }
+
+            message.textContent = 'Loading weather...';
+            document.getElementById('city-name').textContent = '';
+            document.getElementById('weather').textContent = '';
+            document.getElementById('description').textContent = '';
+
+            try {
+                let url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(x)}&appid=${api}&units=metric`;
+
+                let a = await fetch(url);
+                let b = await a.json();
+
+                if (!a.ok) {
+                    throw new Error(b.message || 'Unable to get weather.');
+                }
+
+                document.getElementById('city-name').textContent =
+                    `${b.name}, ${b.sys.country}`;
+
+                document.getElementById('weather').textContent =
+                    `${Math.round(b.main.temp)}°C`;
+
+                document.getElementById('description').textContent =
+                    b.weather[0].description;
+
+                message.textContent = '';
+
+            } catch (error) {
+                message.textContent =
+                    error.message === 'city not found'
+                    ? 'City not found! Please try again.'
+                    : error.message;
+
+                document.getElementById('city-name').textContent = '';
+                document.getElementById('weather').textContent = '';
+                document.getElementById('description').textContent = '';
+            }
+        }
+
+        document.getElementById('city').addEventListener('keydown', function(event) {
+            if (event.key === 'Enter') {
+                getWeather();
+            }
+        });
+    </script>
+
+</body>
+</html>
